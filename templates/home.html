@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Me+ Lifestyle Routine{% endblock %}
+
+{% block content %}
+<div class="meplus-logo-section">
+  <div class="meplus-logo-circle">
+    <img src="{{ url_for('static', filename='meplus-logo.jpg') }}" alt="Me+ Lifestyle Routine Logo" class="meplus-logo-img" />
+  </div>
+  <div class="meplus-logo-text">
+    <h1>Me + Lifestyle Routine</h1>
+    <p class="tagline">Your beautiful journey to an organized, joyful life</p>
+  </div>
+</div>
+<h2 style="text-align:center; margin-top:30px;">Today's Reminders</h2>
+<ul style="max-width:500px; margin:0 auto;">
+  {% for task in tasks %}
+    <li style="margin-bottom:16px;">
+      <span class="{% if task.status == 'completed' %}completed-task{% else %}pending-task{% endif %}">
+        {{ task.title }}
+      </span>
+      <span style="font-size:0.9em; color:#b39ddb;">({{ task.category.name }})</span>
+      <span style="float:right;">{{ task.reminder.strftime('%H:%M') }}</span>
+      {% if task.status == 'pending' %}
+        <form method="POST" action="{{ url_for('complete_task', task_id=task.id) }}" style="display:inline;">
+          <button type="submit" class="btn btn-success btn-sm">Mark Done</button>
+        </form>
+      {% endif %}
+    </li>
+  {% else %}
+    <li class="no-data">No reminders for today.</li>
+  {% endfor %}
+</ul>
+<a href="{{ url_for('add_task') }}" class="btn btn-primary" style="display:block; margin:24px auto 0 auto; max-width:180px;">Add Task</a>
+{% endblock %}

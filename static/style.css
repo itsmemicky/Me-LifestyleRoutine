@@ -1,0 +1,649 @@
+/* Me+ Lifestyle Routine - Custom Styles */
+
+/* ============================================
+   COLOR VARIABLES
+   ============================================ */
+:root {
+    --primary-color: #D4A5A5;
+    --secondary-color: #F5E6E8;
+    --accent-color: #B8939B;
+    --background: #FAF7F5;
+    --text-primary: #5C4A4A;
+    --text-secondary: #8B7575;
+    --success: #A8C9A8;
+    --warning: #E8C4A4;
+    --danger: #E6A5A5;
+    --white: #FFFFFF;
+    --light-pink: #F9F0F2;
+}
+
+/* ============================================
+   GLOBAL STYLES
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Georgia', serif;
+    background-color: var(--background);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
+}
+
+main {
+    flex: 1;
+}
+
+/* ============================================
+   NAVIGATION BAR
+   ============================================ */
+.navbar {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+    padding: 1rem 0;
+    box-shadow: 0 2px 10px rgba(180, 140, 140, 0.15);
+}
+
+.navbar-brand {
+    font-family: 'Georgia', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--white) !important;
+    display: flex;
+    align-items: center;
+}
+
+/* MINIMIZED CIRCULAR LOGO IN NAVBAR */
+.navbar-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--white);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+}
+
+.navbar-logo:hover {
+    transform: scale(1.1);
+}
+
+.brand-text {
+    font-family: 'Brush Script MT', cursive, serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.5px;
+}
+
+.nav-link {
+    color: var(--white) !important;
+    font-weight: 500;
+    margin: 0 0.5rem;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+}
+
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.nav-link i {
+    margin-right: 0.3rem;
+}
+
+/* ============================================
+   LOGO HEADER SECTION - MINIMIZED & CIRCULAR
+   ============================================ */
+.meplus-header {
+    padding: 2rem 0;
+    background: linear-gradient(to bottom, var(--light-pink), transparent);
+    border-radius: 15px;
+    margin-bottom: 2rem;
+}
+
+/* CIRCULAR LOGO - SMALLER SIZE */
+.meplus-logo-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--primary-color);
+    box-shadow: 0 4px 15px rgba(212, 165, 165, 0.3);
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.meplus-logo-circle:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(212, 165, 165, 0.4);
+}
+
+.meplus-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.meplus-title {
+    font-family: 'Georgia', serif;
+    color: var(--text-primary);
+    font-size: 2.2rem;
+    font-weight: 600;
+    margin-top: 1rem;
+}
+
+.meplus-tagline {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    font-style: italic;
+    margin-top: 0.5rem;
+}
+
+/* ============================================
+   CARDS
+   ============================================ */
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px rgba(180, 140, 140, 0.1);
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: var(--white);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(180, 140, 140, 0.2);
+}
+
+.card-header {
+    border-radius: 15px 15px 0 0 !important;
+    border-bottom: none;
+    padding: 1rem 1.5rem;
+    font-weight: 600;
+}
+
+/* ============================================
+   STATISTICS CARDS
+   ============================================ */
+.stat-card {
+    border-radius: 20px;
+    overflow: hidden;
+    border: none;
+}
+
+.stat-card .card-body {
+    padding: 2rem;
+}
+
+.bg-gradient-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+}
+
+.bg-gradient-success {
+    background: linear-gradient(135deg, #A8C9A8, #8AB88A);
+}
+
+.bg-gradient-warning {
+    background: linear-gradient(135deg, #E8C4A4, #D4A586);
+}
+
+.stat-icon {
+    font-size: 3rem;
+    opacity: 0.9;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn {
+    border-radius: 25px;
+    padding: 0.6rem 1.5rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(212, 165, 165, 0.4);
+}
+
+.btn-success {
+    background-color: var(--success);
+    color: var(--white);
+}
+
+.btn-success:hover {
+    background-color: #8AB88A;
+    transform: translateY(-2px);
+}
+
+.btn-warning {
+    background-color: var(--warning);
+    color: var(--white);
+}
+
+.btn-danger {
+    background-color: var(--danger);
+    color: var(--white);
+}
+
+.btn-secondary {
+    background-color: var(--text-secondary);
+    color: var(--white);
+}
+
+.btn-sm {
+    padding: 0.4rem 1rem;
+    font-size: 0.9rem;
+}
+
+.btn-lg {
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+}
+
+/* ============================================
+   FORMS
+   ============================================ */
+.form-control,
+.form-select {
+    border: 2px solid var(--secondary-color);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+    background-color: var(--white);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(212, 165, 165, 0.25);
+    background-color: var(--white);
+}
+
+.form-label {
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.form-control-color {
+    height: 50px;
+    border-radius: 10px;
+}
+
+/* ============================================
+   LIST GROUPS
+   ============================================ */
+.list-group-item {
+    border: none;
+    border-left: 4px solid transparent;
+    margin-bottom: 0.75rem;
+    border-radius: 10px;
+    background-color: var(--white);
+    box-shadow: 0 2px 5px rgba(180, 140, 140, 0.08);
+    transition: all 0.3s ease;
+}
+
+.list-group-item:hover {
+    border-left-color: var(--primary-color);
+    transform: translateX(5px);
+    box-shadow: 0 3px 10px rgba(180, 140, 140, 0.15);
+}
+
+.list-group-item-success {
+    background-color: rgba(168, 201, 168, 0.15);
+    border-left-color: var(--success);
+}
+
+/* ============================================
+   BADGES
+   ============================================ */
+.badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 500;
+    font-size: 0.85rem;
+}
+
+.bg-meplus {
+    background-color: var(--primary-color) !important;
+}
+
+/* ============================================
+   TABLES
+   ============================================ */
+.table {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead th {
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    color: var(--white);
+    border: none;
+    font-weight: 600;
+    padding: 1rem;
+}
+
+.table tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+.table tbody tr:hover {
+    background-color: var(--light-pink);
+}
+
+.table-success {
+    background-color: rgba(168, 201, 168, 0.15) !important;
+}
+
+/* ============================================
+   CALENDAR STYLES
+   ============================================ */
+.calendar-table {
+    background-color: var(--white);
+}
+
+.calendar-table th {
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    color: var(--white);
+    padding: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+    border: 1px solid rgba(212, 165, 165, 0.2);
+}
+
+.calendar-cell {
+    padding: 1rem;
+    vertical-align: top;
+    min-height: 250px;
+    background-color: var(--white);
+    border: 1px solid var(--secondary-color);
+    transition: background-color 0.3s ease;
+}
+
+.calendar-cell:hover {
+    background-color: var(--light-pink);
+}
+
+.calendar-task {
+    border-left: 3px solid var(--primary-color);
+    background-color: var(--light-pink);
+    transition: all 0.3s ease;
+}
+
+.calendar-task:hover {
+    transform: translateX(3px);
+    box-shadow: 0 2px 8px rgba(212, 165, 165, 0.2);
+}
+
+.bg-success-subtle {
+    background-color: rgba(168, 201, 168, 0.2) !important;
+    border-left-color: var(--success) !important;
+}
+
+/* ============================================
+   ALERTS
+   ============================================ */
+.alert {
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 2px 8px rgba(180, 140, 140, 0.1);
+    padding: 1.5rem;
+}
+
+.alert-success {
+    background-color: rgba(168, 201, 168, 0.2);
+    color: #2d5a2d;
+}
+
+.alert-info {
+    background-color: var(--light-pink);
+    color: var(--text-primary);
+}
+
+.alert-warning {
+    background-color: rgba(232, 196, 164, 0.2);
+    color: #6b4e2d;
+}
+
+.alert-danger {
+    background-color: rgba(230, 165, 165, 0.2);
+    color: #6b2d2d;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+    background: linear-gradient(135deg, var(--light-pink), var(--secondary-color));
+    border-top: 2px solid var(--primary-color);
+    margin-top: 3rem;
+    padding: 1.5rem 0;
+}
+
+.footer .text-muted {
+    color: var(--text-secondary) !important;
+    font-size: 0.95rem;
+}
+
+/* ============================================
+   UTILITIES
+   ============================================ */
+.bg-meplus {
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color)) !important;
+}
+
+.text-meplus {
+    color: var(--primary-color) !important;
+}
+
+.border-meplus {
+    border-color: var(--primary-color) !important;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card,
+.list-group-item {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.alert {
+    animation: slideIn 0.4s ease-out;
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-color);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - SMALLER LOGOS
+   ============================================ */
+@media (max-width: 768px) {
+    .meplus-logo-circle {
+        width: 80px !important;
+        height: 80px !important;
+    }
+
+    .meplus-title {
+        font-size: 1.8rem;
+    }
+
+    .meplus-tagline {
+        font-size: 0.95rem;
+    }
+
+    .brand-text {
+        font-size: 1.3rem;
+    }
+
+    .navbar-logo {
+        width: 35px;
+        height: 35px;
+    }
+
+    .calendar-cell {
+        min-height: 150px;
+        padding: 0.75rem;
+    }
+
+    .calendar-task {
+        font-size: 0.85rem;
+        padding: 0.5rem !important;
+    }
+
+    .stat-icon {
+        font-size: 2rem;
+    }
+
+    .stat-card .card-body {
+        padding: 1.5rem;
+    }
+
+    .btn-lg {
+        padding: 0.8rem 1.8rem;
+        font-size: 1rem;
+    }
+
+    .nav-link {
+        margin: 0.25rem 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .meplus-logo-circle {
+        width: 70px !important;
+        height: 70px !important;
+        border-width: 2px !important;
+    }
+
+    .meplus-title {
+        font-size: 1.5rem;
+    }
+
+    .navbar-logo {
+        width: 32px;
+        height: 32px;
+    }
+
+    .card-body {
+        padding: 1rem;
+    }
+
+    .btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* ============================================
+   CATEGORY COLORS
+   ============================================ */
+.category-badge {
+    display: inline-block;
+    padding: 0.4rem 0.9rem;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--white);
+}
+
+/* ============================================
+   SPECIAL EFFECTS
+   ============================================ */
+.card-hover-effect {
+    position: relative;
+    overflow: hidden;
+}
+
+.card-hover-effect::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(212, 165, 165, 0.1), transparent);
+    transition: left 0.5s;
+}
+
+.card-hover-effect:hover::before {
+    left: 100%;
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+@media print {
+    .navbar,
+    .footer,
+    .btn,
+    .alert {
+        display: none !important;
+    }
+
+    body {
+        background-color: white;
+    }
+
+    .card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+}

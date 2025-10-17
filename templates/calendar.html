@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Calendar View - Me+ Lifestyle Routine{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h1><i class="bi bi-calendar3"></i> Calendar View</h1>
+        <p class="text-muted">Visual overview of your weekly schedule</p>
+    </div>
+    <div class="col-md-4 text-end">
+        <a href="{{ url_for('add_task') }}" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Add Task
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table calendar-table mb-0">
+                <thead>
+                    <tr>
+                        {% for day in days %}
+                            <th class="text-center">
+                                <i class="bi bi-calendar-day"></i> {{ day }}
+                            </th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        {% for day in days %}
+                            <td class="calendar-cell">
+                                {% set day_tasks = tasks | selectattr('day_of_week', 'equalto', day) | list %}
+                                {% if day_tasks %}
+                                    {% for task in day_tasks %}
+                                        <div class="calendar-task mb-2 p-2 rounded {% if task.is_completed %}bg-success-subtle{% endif %}">
+                                            <div class="d-flex justify-content-between align-items-start">
+                                                <div class="flex-grow-1">
+                                                    <small class="fw-bold d-block mb-1">{{ task.title }}</small>
+                                                    {% if task.reminder_time %}
+                                                        <small class="text-muted d-block">
+                                                            <i class="bi bi-clock"></i> {{ task.reminder_time }}
+                                                        </small>
+                                                    {% endif %}
+                                                    {% if task.category_name %}
+                                                        <span class="badge badge-sm mt-1"
+                                                              style="background-color: {{ task.category_color }}; font-size: 0.7em;">
+                                                            {{ task.category_name }}
+                                                        </span>
+                                                    {% endif %}
+                                                </div>
+                                                {% if task.is_completed %}
+                                                    <small class="text-success ms-1">
+                                                        <i class="bi bi-check-circle-fill"></i>
+                                                    </small>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    {% endfor %}
+                                {% else %}
+                                    <p class="text-muted small mb-0 text-center">
+                                        <i class="bi bi-inbox"></i> No tasks
+                                    </p>
+                                {% endif %}
+                            </td>
+                        {% endfor %}
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Legend -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-info-circle"></i> Legend
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 col-sm-6 mb-2">
+                        <i class="bi bi-check-circle-fill text-success"></i>
+                        <span class="ms-2">Completed Task</span>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-2">
+                        <i class="bi bi-clock"></i>
+                        <span class="ms-2">Has Reminder Set</span>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-2">
+                        <i class="bi bi-tag"></i>
+                        <span class="ms-2">Category Tag</span>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-2">
+                        <i class="bi bi-inbox"></i>
+                        <span class="ms-2">No Tasks</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

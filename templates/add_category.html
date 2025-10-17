@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Add Category - Me+ Lifestyle Routine{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="card">
+            <div class="card-header bg-meplus text-white">
+                <h4 class="mb-0">
+                    <i class="bi bi-plus-circle"></i> Add New Category
+                </h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('add_category') }}">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">
+                            <i class="bi bi-tag"></i> Category Name *
+                        </label>
+                        <input type="text" class="form-control" id="name" name="name" required
+                               placeholder="e.g., Work, Personal, Fitness, Health">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="color" class="form-label">
+                            <i class="bi bi-palette"></i> Category Color
+                        </label>
+                        <input type="color" class="form-control form-control-color" id="color"
+                               name="color" value="#D4A5A5">
+                        <small class="text-muted">Choose a color to identify this category</small>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-check-circle"></i> Add Category
+                        </button>
+                        <a href="{{ url_for('categories') }}" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

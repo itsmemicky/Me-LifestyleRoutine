@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Add Task - Me+ Lifestyle Routine{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-header bg-meplus text-white">
+                <h4 class="mb-0">
+                    <i class="bi bi-plus-circle"></i> Add New Task
+                </h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('add_task') }}">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">
+                            <i class="bi bi-pencil"></i> Task Title *
+                        </label>
+                        <input type="text" class="form-control" id="title" name="title" required
+                               placeholder="e.g., Morning meditation, Team meeting">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label">
+                            <i class="bi bi-text-paragraph"></i> Description
+                        </label>
+                        <textarea class="form-control" id="description" name="description" rows="3"
+                                  placeholder="Add any additional details about this task..."></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="category_id" class="form-label">
+                            <i class="bi bi-tag"></i> Category
+                        </label>
+                        <select class="form-select" id="category_id" name="category_id">
+                            <option value="">No Category</option>
+                            {% for category in categories %}
+                                <option value="{{ category.CategoryID }}">{{ category.CategoryIcon }} {{ category.CategoryName }}</option>
+                            {% endfor %}
+                        </select>
+                        <small class="text-muted">Choose a category to organize your task</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="task_date" class="form-label">
+                            <i class="bi bi-calendar-day"></i> Task Date *
+                        </label>
+                        <input type="date" class="form-control" id="task_date" name="task_date" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="reminder_time" class="form-label">
+                            <i class="bi bi-clock"></i> Reminder Time
+                        </label>
+                        <input type="time" class="form-control" id="reminder_time" name="reminder_time">
+                        <small class="text-muted">Leave empty for no reminder</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="priority" class="form-label">
+                            <i class="bi bi-flag"></i> Priority
+                        </label>
+                        <select class="form-select" id="priority" name="priority">
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-check-circle"></i> Add Task
+                        </button>
+                        <a href="{{ url_for('tasks') }}" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

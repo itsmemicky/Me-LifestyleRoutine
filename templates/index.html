@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Me+ Lifestyle Routine{% endblock %}
+
+{% block content %}
+<!-- Logo Header Section -->
+<div class="meplus-header text-center mb-5">
+    <div class="meplus-logo-circle mx-auto mb-3">
+        <img src="{{ url_for('static', filename='images/meplus-logo.jpg') }}"
+             alt="Me+ Lifestyle Logo" class="meplus-logo-img">
+    </div>
+    <h1 class="meplus-title">Welcome to Me+ Lifestyle Routine</h1>
+    <p class="meplus-tagline">Your beautiful journey to an organized, joyful life</p>
+    <p class="lead mt-3">Today is <strong class="text-meplus">{{ current_day }}</strong></p>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-md-4 mb-3">
+        <div class="card stat-card bg-gradient-primary text-white">
+            <div class="card-body text-center">
+                <i class="bi bi-clipboard-check stat-icon"></i>
+                <h5 class="card-title mt-2">Total Tasks Today</h5>
+                <h2 class="display-4 mb-0">{{ stats.total or 0 }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card stat-card bg-gradient-success text-white">
+            <div class="card-body text-center">
+                <i class="bi bi-check-circle stat-icon"></i>
+                <h5 class="card-title mt-2">Completed</h5>
+                <h2 class="display-4 mb-0">{{ stats.completed or 0 }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card stat-card bg-gradient-warning text-white">
+            <div class="card-body text-center">
+                <i class="bi bi-clock-history stat-icon"></i>
+                <h5 class="card-title mt-2">Pending</h5>
+                <h2 class="display-4 mb-0">{{ (stats.total or 0) - (stats.completed or 0) }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Reminders and Tasks Section -->
+<div class="row">
+    <!-- Active Reminders -->
+    <div class="col-md-6 mb-4">
+        <div class="card card-hover-effect">
+            <div class="card-header bg-meplus text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-bell"></i> Active Reminders
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if reminders %}
+                    <div class="list-group">
+                        {% for reminder in reminders %}
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div class="flex-grow-1">
+                                        <h6 class="mb-1">{{ reminder.title }}</h6>
+                                        <small class="text-muted d-block mb-2">
+                                            {% if reminder.category_name %}
+                                                <span class="badge category-badge" style="background-color: {{ reminder.category_color }}">
+                                                    {{ reminder.category_name }}
+                                                </span>
+                                            {% endif %}
+                                            <i class="bi bi-clock ms-2"></i> {{ reminder.reminder_time }}
+                                        </small>
+                                        {% if reminder.description %}
+                                            <p class="mb-0 small">{{ reminder.description }}</p>
+                                        {% endif %}
+                                    </div>
+                                    <a href="{{ url_for('complete_task', task_id=reminder.id) }}"
+                                       class="btn btn-sm btn-success ms-2">
+                                        <i class="bi bi-check2"></i> Done
+                                    </a>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-4">
+                        <i class="bi bi-bell-slash" style="font-size: 3rem; color: var(--text-secondary); opacity: 0.5;"></i>
+                        <p class="text-muted mt-2">No reminders for today.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Today's Tasks -->
+    <div class="col-md-6 mb-4">
+        <div class="card card-hover-effect">
+            <div class="card-header bg-meplus text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-list-check"></i> Today's Tasks
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if today_tasks %}
+                    <div class="list-group">
+                        {% for task in today_tasks %}
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div class="flex-grow-1">
+                                        <h6 class="mb-1">{{ task.title }}</h6>
+                                        <small class="text-muted d-block">
+                                            {% if task.category_name %}
+                                                <span class="badge category-badge" style="background-color: {{ task.category_color }}">
+                                                    {{ task.category_name }}
+                                                </span>
+                                            {% endif %}
+                                            {% if task.reminder_time %}
+                                                <i class="bi bi-clock ms-2"></i> {{ task.reminder_time }}
+                                            {% endif %}
+                                        </small>
+                                    </div>
+                                    <a href="{{ url_for('complete_task', task_id=task.id) }}"
+                                       class="btn btn-sm btn-success ms-2">
+                                        <i class="bi bi-check2"></i> Done
+                                    </a>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-4">
+                        <i class="bi bi-check-circle" style="font-size: 3rem; color: var(--success); opacity: 0.5;"></i>
+                        <p class="text-muted mt-2">No pending tasks for today. Great job!</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Task Button -->
+<div class="row">
+    <div class="col-12 text-center mb-4">
+        <a href="{{ url_for('add_task') }}" class="btn btn-primary btn-lg">
+            <i class="bi bi-plus-circle"></i> Add New Task
+        </a>
+    </div>
+</div>
+{% endblock %}
